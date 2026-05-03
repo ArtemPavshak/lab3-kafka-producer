@@ -25,19 +25,19 @@ Python producer reads Divvy trips from a CSV file and publishes every record to 
 
 ## CSV Input
 
-By default, `docker-compose.yml` mounts the file:
+By default, `docker-compose.yml` mounts the file from the project root:
 
 ```text
-D:/Downloads/Divvy_Trips_2019_Q4.csv
+./Divvy_Trips_2019_Q4.csv
 ```
 
 inside the producer container as:
 
 ```text
-/app/data/Divvy_Trips_2019_Q4.csv
+/app/Divvy_Trips_2019_Q4.csv
 ```
 
-If your CSV is in another location, update the producer volume in `docker-compose.yml`.
+The CSV file is committed to this repository for the laboratory submission.
 
 ## Run
 
@@ -75,7 +75,7 @@ The producer can be configured with environment variables in `docker-compose.yml
 | --- | --- | --- |
 | `KAFKA_BOOTSTRAP_SERVERS` | `broker1:19092,broker2:19093` | Kafka bootstrap servers visible inside Docker |
 | `KAFKA_TOPICS` | `Topic1,Topic2` | Topics that receive every CSV record |
-| `CSV_PATH` | `/app/data/Divvy_Trips_2019_Q4.csv` | Path to the CSV file inside the container |
+| `CSV_PATH` | `/app/Divvy_Trips_2019_Q4.csv` | Path to the CSV file inside the container |
 | `PRODUCER_CLIENT_ID` | `divvy-trips-producer` | Kafka producer client id |
 | `SEND_DELAY_SECONDS` | `0` | Optional delay between messages |
 | `MAX_RECORDS` | empty | Optional limit for demo/testing |

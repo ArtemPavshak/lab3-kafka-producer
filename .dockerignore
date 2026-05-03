@@ -5,4 +5,5 @@ __pycache__
 *.pyc
 .pytest_cache
 data/*.csv
+Divvy_Trips_2019_Q4.csv
 logs

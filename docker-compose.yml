@@ -83,11 +83,11 @@ services:
     environment:
       KAFKA_BOOTSTRAP_SERVERS: broker1:19092,broker2:19093
       KAFKA_TOPICS: Topic1,Topic2
-      CSV_PATH: /app/data/Divvy_Trips_2019_Q4.csv
+      CSV_PATH: /app/Divvy_Trips_2019_Q4.csv
       PRODUCER_CLIENT_ID: divvy-trips-producer
       SEND_DELAY_SECONDS: 0
       MAX_RECORDS: ${MAX_RECORDS:-}
       PRODUCER_FLUSH_EVERY: 1000
     volumes:
-      - D:/Downloads/Divvy_Trips_2019_Q4.csv:/app/data/Divvy_Trips_2019_Q4.csv:ro
+      - ./Divvy_Trips_2019_Q4.csv:/app/Divvy_Trips_2019_Q4.csv:ro
     restart: "no"
